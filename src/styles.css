@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+
+  --font-display: "Anton", "Bebas Neue", sans-serif;
+  --font-script: "Caveat Brush", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Crimson Noir — pulled from hero image */
+  --background: oklch(0.13 0.005 20);       /* near-black #0a0a0a */
+  --foreground: oklch(0.96 0.005 60);       /* off-white #f5f5f5 */
+  --surface: oklch(0.18 0.01 20);           /* deep charcoal #141414 */
+  --card: oklch(0.18 0.01 20);
+  --card-foreground: oklch(0.96 0.005 60);
+  --popover: oklch(0.18 0.01 20);
+  --popover-foreground: oklch(0.96 0.005 60);
+
+  --primary: oklch(0.45 0.18 25);           /* blood crimson */
+  --primary-foreground: oklch(0.98 0.005 60);
+  --primary-glow: oklch(0.55 0.22 25);      /* glowing red */
+
+  --secondary: oklch(0.22 0.015 20);
+  --secondary-foreground: oklch(0.96 0.005 60);
+  --muted: oklch(0.22 0.015 20);
+  --muted-foreground: oklch(0.62 0.01 30);  /* warm gray */
+  --accent: oklch(0.45 0.18 25);
+  --accent-foreground: oklch(0.98 0.005 60);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 60);
+  --border: oklch(0.25 0.01 20);
+  --input: oklch(0.25 0.01 20);
+  --ring: oklch(0.55 0.22 25);
+}
+
+.dark {
+  --background: oklch(0.13 0.005 20);
+  --foreground: oklch(0.96 0.005 60);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-script { font-family: var(--font-script); }
+  .text-balance { text-wrap: balance; }
+
+  .crimson-glow {
+    box-shadow: 0 0 60px -10px color-mix(in oklab, var(--primary-glow) 50%, transparent);
+  }
+
+  .text-crimson-glow {
+    text-shadow: 0 0 30px color-mix(in oklab, var(--primary-glow) 60%, transparent);
+  }
+
+  .gradient-crimson {
+    background-image: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+}
